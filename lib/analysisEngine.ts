@@ -1,4 +1,5 @@
 import { ExtractedSkills, SkillCategories } from "./skillExtractor";
+import { CompanyIntel, RoundMapping, inferCompanyIntel, generateRoundMapping } from "./companyIntel";
 
 export interface ChecklistItem {
   text: string;
@@ -23,6 +24,8 @@ export interface AnalysisResult {
   plan: DayPlan[];
   questions: string[];
   readinessScore: number;
+  companyIntel: CompanyIntel | null;
+  roundMapping: RoundMapping[];
 }
 
 function generateChecklist(skills: ExtractedSkills): RoundChecklist[] {
@@ -353,11 +356,17 @@ export function analyzeJD(
     jdText.length
   );
 
+  // Generate company intel and round mapping
+  const companyIntel = inferCompanyIntel(companyName, jdText);
+  const roundMapping = generateRoundMapping(companyIntel, extractedSkills.allSkills);
+
   return {
     extractedSkills,
     checklist,
     plan,
     questions,
     readinessScore,
+    companyIntel,
+    roundMapping,
   };
 }

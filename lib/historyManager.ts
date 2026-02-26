@@ -1,4 +1,5 @@
 import { AnalysisResult } from "./analysisEngine";
+import { CompanyIntel, RoundMapping } from "./companyIntel";
 
 export type SkillConfidence = "know" | "practice";
 
@@ -15,6 +16,8 @@ export interface HistoryEntry {
   readinessScore: number;
   baseReadinessScore: number;
   skillConfidenceMap: Record<string, SkillConfidence>;
+  companyIntel: CompanyIntel | null;
+  roundMapping: RoundMapping[];
 }
 
 const STORAGE_KEY = "placement_prep_history";
@@ -39,6 +42,8 @@ export function saveAnalysis(
     readinessScore: analysis.readinessScore,
     baseReadinessScore: analysis.readinessScore,
     skillConfidenceMap: {},
+    companyIntel: analysis.companyIntel,
+    roundMapping: analysis.roundMapping,
   };
 
   // Save to history
